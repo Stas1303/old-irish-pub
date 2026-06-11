@@ -120,14 +120,39 @@
 
   /* GALLERY */
   .gallery{background:var(--wood)}
-  .gal-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;gap:14px}
-  .gal-grid figure{position:relative;overflow:hidden;border-radius:6px;border:1px solid rgba(201,162,75,.25)}
-  .gal-grid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
-  .gal-grid figure:hover img{transform:scale(1.08)}
-  .gal-grid figcaption{position:absolute;left:0;right:0;bottom:0;padding:14px 16px 12px;font-family:'Cinzel',serif;font-size:14px;color:var(--cream);background:linear-gradient(180deg,transparent,rgba(8,41,31,.92));opacity:0;transform:translateY(8px);transition:.3s}
-  .gal-grid figure:hover figcaption{opacity:1;transform:translateY(0)}
-  .gal-grid .wide{grid-column:span 2}
-  .gal-grid .tall{grid-row:span 2}
+  .gal-tags{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:-20px 0 40px}
+  .gal-tags span{border:1px solid rgba(201,162,75,.4);border-radius:30px;padding:9px 18px;font-size:14px;color:#e8dcc2;background:rgba(13,59,46,.3)}
+  .mosaic{
+    display:grid;gap:14px;
+    grid-template-columns:repeat(3,1fr);
+    grid-template-rows:240px 240px 300px;
+    grid-template-areas:
+      "fox bar bar"
+      "fox cnt guit"
+      "abv abv abv";
+  }
+  .m-fox{grid-area:fox}.m-bar{grid-area:bar}.m-cnt{grid-area:cnt}.m-guit{grid-area:guit}.m-abv{grid-area:abv}
+  .mosaic figure{position:relative;overflow:hidden;border-radius:8px;border:1px solid rgba(201,162,75,.3);margin:0;cursor:pointer;box-shadow:0 6px 22px rgba(0,0,0,.35)}
+  .mosaic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease,filter .4s ease}
+  .mosaic figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(8,41,31,.85));opacity:.85;transition:opacity .35s}
+  .mosaic figure:hover img{transform:scale(1.08)}
+  .mosaic figcaption{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:16px 18px;display:flex;align-items:center;gap:8px}
+  .mosaic figcaption span{font-family:'Cinzel',serif;font-size:15px;color:var(--cream);letter-spacing:.02em}
+  .mosaic figcaption::before{content:"⌖";color:var(--gold-bright);font-size:16px;opacity:0;transform:scale(.6);transition:.3s}
+  .mosaic figure:hover figcaption::before{opacity:1;transform:scale(1)}
+  .gal-hint{text-align:center;margin-top:22px;color:#a89a78;font-style:italic;font-size:14px}
+
+  /* LIGHTBOX */
+  .lightbox{position:fixed;inset:0;z-index:200;background:rgba(6,4,3,.94);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s}
+  .lightbox.open{opacity:1;pointer-events:auto}
+  .lb-figure{margin:0;max-width:90vw;max-height:86vh;display:flex;flex-direction:column;align-items:center;gap:16px}
+  .lb-figure img{max-width:90vw;max-height:78vh;object-fit:contain;border-radius:6px;border:1px solid rgba(201,162,75,.4);box-shadow:0 12px 50px rgba(0,0,0,.6)}
+  .lb-figure figcaption{font-family:'Cinzel',serif;color:var(--gold-bright);font-size:16px;letter-spacing:.04em;text-align:center}
+  .lb-close{position:absolute;top:22px;right:26px;background:none;border:1px solid rgba(201,162,75,.4);color:var(--gold-bright);width:46px;height:46px;border-radius:50%;font-size:20px;cursor:pointer;transition:.2s}
+  .lb-close:hover{background:var(--gold);color:var(--green-deep)}
+  .lb-nav{position:absolute;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--gold-bright);font-size:54px;cursor:pointer;padding:0 22px;line-height:1;opacity:.7;transition:.2s;font-family:'Cinzel',serif}
+  .lb-nav:hover{opacity:1}
+  .lb-prev{left:8px}.lb-next{right:8px}
 
   /* PROMO */
   .promo{background:linear-gradient(180deg,var(--green-deep),var(--green));padding:54px 0}
@@ -177,10 +202,17 @@
     .about-grid,.menu-grid,.contact-grid{grid-template-columns:1fr}
     .feat-grid{grid-template-columns:repeat(2,1fr)}
     .stats{grid-template-columns:repeat(2,1fr)}
-    .gal-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px}
-    .gal-grid .wide{grid-column:span 2}
-    .gal-grid .tall{grid-row:span 1}
+    .mosaic{
+      grid-template-columns:1fr 1fr;
+      grid-template-rows:260px 170px 170px 200px;
+      grid-template-areas:
+        "fox fox"
+        "bar bar"
+        "cnt guit"
+        "abv abv";
+    }
     .rev-grid{grid-template-columns:1fr}
+    .lb-nav{font-size:40px;padding:0 10px}
   }
 </style>
 </head>
@@ -192,8 +224,8 @@
     <nav id="menu">
       <a href="#about">О пабе</a>
       <a href="menu.html">Меню</a>
-      <a href="#feat">Атмосфера</a>
-      <a href="#gallery">Фото</a>
+      <a href="#gallery">Атмосфера</a>
+      <a href="#reviews">Отзывы</a>
       <a href="#contact">Контакты</a>
     </nav>
     <a href="tel:+79261318292" class="call">+7 926 131-82-92</a>
@@ -271,51 +303,55 @@
   </div>
 </section>
 
-<!-- FEATURES -->
-<section class="feat" id="feat">
-  <div class="wrap">
-    <p class="eyebrow">Почему у нас хорошо</p>
-    <h2 class="sec-title">Атмосфера паба</h2>
-    <div class="rule"></div>
-    <div class="feat-grid">
-      <div class="feat-card"><span class="ic">📺</span><h4>Спорт на экранах</h4><p>Все главные матчи в прямом эфире и громкая поддержка трибун.</p></div>
-      <div class="feat-card"><span class="ic">🎸</span><h4>Живая музыка</h4><p>Кавер-группы и акустика по выходным вечерам.</p></div>
-      <div class="feat-card"><span class="ic">🐾</span><h4>Можно с питомцем</h4><p>Мы рады гостям с собаками — найдётся миска и вода.</p></div>
-      <div class="feat-card"><span class="ic">📶</span><h4>Wi-Fi и зарядка</h4><p>Быстрый интернет и розетки, чтобы не остаться без связи.</p></div>
-    </div>
-  </div>
-</section>
-
 <!-- GALLERY -->
 <section class="gallery" id="gallery">
   <div class="wrap">
     <p class="eyebrow">Загляни внутрь</p>
-    <h2 class="sec-title">Атмосфера и кухня</h2>
+    <h2 class="sec-title">Атмосфера паба</h2>
     <div class="rule"></div>
-    <div class="gal-grid">
-      <figure class="tall">
+    <div class="gal-tags">
+      <span>📺 Спортивные трансляции</span>
+      <span>🎸 Живая музыка</span>
+      <span>🐾 Можно с питомцем</span>
+      <span>📶 Wi-Fi и зарядка</span>
+      <span>🍻 40+ сортов пива</span>
+    </div>
+    <div class="mosaic">
+      <figure class="m-fox" data-full="images/fox.jpeg" data-cap="Легендарный лис и карта Ирландии">
         <img loading="lazy" src="images/fox.jpeg" alt="Лис и стена с фото — интерьер паба" />
-        <figcaption>Легендарный лис и карта Ирландии</figcaption>
+        <figcaption><span>Легендарный лис</span></figcaption>
       </figure>
-      <figure class="wide">
+      <figure class="m-bar" data-full="images/bar-foosball.jpeg" data-cap="Барная стойка и кикер">
         <img loading="lazy" src="images/bar-foosball.jpeg" alt="Барная стойка и кикер" />
-        <figcaption>Барная стойка и кикер</figcaption>
+        <figcaption><span>Бар и кикер</span></figcaption>
       </figure>
-      <figure>
-        <img loading="lazy" src="images/bar-counter.jpeg" alt="Стойка с краманами и купюрами со всего мира" />
-        <figcaption>Краны и купюры со всего мира</figcaption>
+      <figure class="m-cnt" data-full="images/bar-counter.jpeg" data-cap="Краны и купюры со всего мира">
+        <img loading="lazy" src="images/bar-counter.jpeg" alt="Стойка с кранами и купюрами со всего мира" />
+        <figcaption><span>Купюры со всего мира</span></figcaption>
       </figure>
-      <figure class="wide">
+      <figure class="m-guit" data-full="images/wall-guitars.jpeg" data-cap="Гитары, мечи и ирландские сувениры">
         <img loading="lazy" src="images/wall-guitars.jpeg" alt="Зелёная стена с гитарами и сувенирами" />
-        <figcaption>Гитары, мечи и ирландские сувениры</figcaption>
+        <figcaption><span>Гитары и сувениры</span></figcaption>
       </figure>
-      <figure>
+      <figure class="m-abv" data-full="images/bar-above.jpeg" data-cap="Флаг Ирландии и Guinness над баром">
         <img loading="lazy" src="images/bar-above.jpeg" alt="Вид на бар, флаг Ирландии и Guinness" />
-        <figcaption>Флаг Ирландии и Guinness</figcaption>
+        <figcaption><span>Флаг Ирландии и Guinness</span></figcaption>
       </figure>
     </div>
+    <p class="gal-hint">Нажми на фото, чтобы рассмотреть ближе</p>
   </div>
 </section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lb-close" id="lbClose" aria-label="Закрыть">✕</button>
+  <button class="lb-nav lb-prev" id="lbPrev" aria-label="Назад">‹</button>
+  <figure class="lb-figure">
+    <img id="lbImg" src="" alt="" />
+    <figcaption id="lbCap"></figcaption>
+  </figure>
+  <button class="lb-nav lb-next" id="lbNext" aria-label="Вперёд">›</button>
+</div>
 
 <!-- REVIEWS -->
 <section class="reviews" id="reviews">
@@ -396,6 +432,36 @@
     <small>© 2026 Старый Ирландский Паб. Sláinte! 🍀</small>
   </div>
 </footer>
+
+<script>
+  (function(){
+    var figs = Array.prototype.slice.call(document.querySelectorAll('.mosaic figure'));
+    var lb = document.getElementById('lightbox');
+    var lbImg = document.getElementById('lbImg');
+    var lbCap = document.getElementById('lbCap');
+    var idx = 0;
+    function show(i){
+      idx = (i + figs.length) % figs.length;
+      var f = figs[idx];
+      lbImg.src = f.getAttribute('data-full');
+      lbImg.alt = f.querySelector('img').alt;
+      lbCap.textContent = f.getAttribute('data-cap');
+    }
+    function open(i){ show(i); lb.classList.add('open'); lb.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; }
+    function close(){ lb.classList.remove('open'); lb.setAttribute('aria-hidden','true'); document.body.style.overflow=''; }
+    figs.forEach(function(f,i){ f.addEventListener('click', function(){ open(i); }); });
+    document.getElementById('lbClose').addEventListener('click', close);
+    document.getElementById('lbPrev').addEventListener('click', function(e){ e.stopPropagation(); show(idx-1); });
+    document.getElementById('lbNext').addEventListener('click', function(e){ e.stopPropagation(); show(idx+1); });
+    lb.addEventListener('click', function(e){ if(e.target === lb) close(); });
+    document.addEventListener('keydown', function(e){
+      if(!lb.classList.contains('open')) return;
+      if(e.key === 'Escape') close();
+      else if(e.key === 'ArrowLeft') show(idx-1);
+      else if(e.key === 'ArrowRight') show(idx+1);
+    });
+  })();
+</script>
 
 </body>
 </html>
