@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Меню — Старый Ирландский Паб</title>
+<meta name="description" content="Полное меню «Старого Ирландского Паба» в Красногорске: закуски к пиву, мясо на гриле, рыба, супы, салаты, крафтовое пиво, сидр, чай, кофе и десерты." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --green:#0d3b2e;--green-deep:#08291f;--gold:#c9a24b;--gold-bright:#e7c878;
+    --cream:#f3ead6;--wood:#1c130c;--ink:#0a0705;--maxw:1100px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Spectral',Georgia,serif;color:var(--cream);background:var(--wood);line-height:1.6}
+  h1,h2,h3,.brand{font-family:'Cinzel',serif;letter-spacing:.04em}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+
+  header.nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(8,41,31,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(201,162,75,.3)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .nav .brand{font-size:20px;color:var(--gold-bright);font-weight:700}
+  .nav nav{display:flex;gap:28px}
+  .nav nav a{transition:color .2s;text-transform:uppercase;letter-spacing:.08em;font-size:13px}
+  .nav nav a:hover,.nav nav a.active{color:var(--gold-bright)}
+  .nav .call{border:1px solid var(--gold);color:var(--gold-bright);padding:8px 16px;border-radius:2px;font-size:13px;letter-spacing:.05em;transition:all .25s}
+  .nav .call:hover{background:var(--gold);color:var(--green-deep)}
+  .burger{display:none;font-size:26px;color:var(--gold-bright);background:none;border:none;cursor:pointer}
+
+  .menu-hero{
+    padding:140px 0 60px;text-align:center;
+    background:linear-gradient(180deg,rgba(10,7,5,.82),rgba(10,7,5,.92)),
+      url('images/bar-above.jpeg') center/cover;
+  }
+  .menu-hero .crest{display:inline-block;border:2px solid var(--gold);border-radius:50%;width:64px;height:64px;line-height:60px;font-size:28px;margin-bottom:16px;color:var(--gold-bright)}
+  .menu-hero h1{font-size:clamp(32px,6vw,56px);font-weight:900;color:var(--cream)}
+  .menu-hero p{margin-top:12px;font-style:italic;color:#e8dcc2;font-size:18px}
+
+  .tabs{position:sticky;top:68px;z-index:40;background:var(--green-deep);border-bottom:1px solid rgba(201,162,75,.25)}
+  .tabs .wrap{display:flex;gap:8px;overflow-x:auto;padding:12px 24px}
+  .tabs a{white-space:nowrap;font-family:'Cinzel',serif;font-size:13px;letter-spacing:.05em;color:#cdbf9f;border:1px solid rgba(201,162,75,.3);padding:7px 16px;border-radius:30px;transition:.2s}
+  .tabs a:hover{color:var(--green-deep);background:var(--gold-bright);border-color:var(--gold-bright)}
+
+  main{padding:60px 0 90px}
+  .cat{margin-bottom:54px;scroll-margin-top:140px}
+  .cat h2{font-size:clamp(24px,4vw,34px);color:var(--gold-bright);display:flex;align-items:center;gap:12px;margin-bottom:6px}
+  .cat .line{height:1px;background:linear-gradient(90deg,var(--gold),transparent);margin:14px 0 26px}
+  .items{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 48px}
+  .item{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:13px 0;border-bottom:1px dotted rgba(201,162,75,.25)}
+  .item .name{color:var(--cream);font-size:17px}
+  .item .name small{display:block;color:#a89a78;font-size:13px;font-style:italic}
+  .item .price{color:var(--gold-bright);font-family:'Cinzel',serif;white-space:nowrap;font-weight:700}
+
+  .cta{text-align:center;margin-top:50px}
+  .btn{display:inline-block;padding:15px 34px;border-radius:2px;font-family:'Cinzel',serif;font-size:14px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;transition:transform .2s}
+  .btn-gold{background:linear-gradient(180deg,var(--gold-bright),var(--gold));color:var(--green-deep);box-shadow:0 8px 24px rgba(201,162,75,.35)}
+  .btn:hover{transform:translateY(-3px)}
+  .note{text-align:center;color:#a89a78;font-style:italic;margin-top:20px}
+
+  footer{background:var(--ink);padding:40px 0 28px;text-align:center;border-top:1px solid rgba(201,162,75,.3)}
+  footer .brand{font-size:22px;color:var(--gold-bright);margin-bottom:8px}
+  footer small{color:#8a7d5f;font-size:13px;display:block;margin-top:14px}
+
+  @media(max-width:820px){
+    .nav nav{display:none}
+    .burger{display:block}
+    .nav nav.open{display:flex;flex-direction:column;position:absolute;top:68px;left:0;right:0;background:var(--green-deep);padding:20px 24px;gap:16px;border-bottom:1px solid rgba(201,162,75,.3)}
+    .items{grid-template-columns:1fr;gap:0}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="index.html" class="brand">☘ Старый Ирландский Паб</a>
+    <nav id="navmenu">
+      <a href="index.html#about">О пабе</a>
+      <a href="menu.html" class="active">Меню</a>
+      <a href="index.html#gallery">Фото</a>
+      <a href="index.html#contact">Контакты</a>
+    </nav>
+    <a href="tel:+79261318292" class="call">+7 926 131-82-92</a>
+    <button class="burger" onclick="document.getElementById('navmenu').classList.toggle('open')">☰</button>
+  </div>
+</header>
+
+<section class="menu-hero">
+  <div class="wrap">
+    <span class="crest">☘</span>
+    <h1>Полное меню</h1>
+    <p>Пабская кухня, мясо на углях и десятки сортов пива. Средний счёт 1000–1600 ₽.</p>
+  </div>
+</section>
+
+<div class="tabs">
+  <div class="wrap">
+    <a href="#zakuski">К пиву</a>
+    <a href="#myaso">Мясо</a>
+    <a href="#ryba">Рыба &amp; супы</a>
+    <a href="#salaty">Салаты</a>
+    <a href="#pivo">Пиво</a>
+    <a href="#napitki">Напитки</a>
+    <a href="#kofe">Чай &amp; кофе</a>
+    <a href="#deserty">Десерты</a>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+
+    <section class="cat" id="zakuski">
+      <h2>🍺 Закуски к пиву</h2><div class="line"></div>
+      <div class="items">
+        <div class="item"><span class="name">Куриные крылышки<small>ангельские / дьявольские / BBQ / терияки · 330 г</small></span><span class="price">580 ₽</span></div>
+        <div class="item"><span class="name">Ассорти «Куриные крылышки»<small>BBQ, терияки, ангельские · 16 шт.</small></span><span class="price">1 230 ₽</span></div>
+        <div class="item"><span class="name">Fish &amp; Chips<small>филе хека в кляре, фри, чесночный соус · 330 г</small></span><span class="price">710 ₽</span></div>
+        <div class="item"><span class="name">Ассорти колбасок<small>нюрнбергские, мюнхенские, охотничьи · 760 г</small></span><span class="price">1 550 ₽</span></div>
+        <div class="item"><span class="name">Пивное ассорти на двоих<small>наггетсы, палочки, шарики, кольца · 500 г</small></span><span class="price">1 230 ₽</span></div>
+        <div class="item"><span class="name">Креветки варёные / жареные<small>на выбор · 180 г</small></span><span class="price">740 ₽</span></div>
+        <div class="item"><span class="name">«Креветочные семечки»<small>креветки в соевом соусе · 250 г</small></span><span class="price">680 ₽</span></div>
+        <div class="item"><span class="name">Кальмар на гриле<small>командорский · 150 г</small></span><span class="price">670 ₽</span></div>
+        <div class="item"><span class="name">Нарезка «Фуэт»<small>нарезка из колбасок · 100 г</small></span><span class="price">590 ₽</span></div>
+        <div class="item"><span class="name">Сырные шарики<small>Гауда в кляре, ягодный соус · 220 г</small></span><span class="price">510 ₽</span></div>
+        <div class="item"><span class="name">Сырные палочки<small>моцарелла с ягодным соусом · 230 г</small></span><span class="price">510 ₽</span></div>
+        <div class="item"><span class="name">Чечил<small>копчёный и сливочный рассольный сыр · 100 г</small></span><span class="price">480 ₽</span></div>
+        <div class="item"><span class="name">Луковые кольца<small>с соусом тар-тар · 190 г</small></span><span class="price">470 ₽</span></div>
+        <div class="item"><span class="name">Фисташки<small>солёные, нечищеные · 50 г</small></span><span class="price">410 ₽</span></div>
+        <div class="item"><span class="name">«Сырколбас»<small>пиколини и сыр Боккончини · 100 г</small></span><span class="price">390 ₽</span></div>
+        <div class="item"><span class="name">Гренки Бородинские<small>с чесночным соусом · 150 г</small></span><span class="price">350 ₽</span></div>
+        <div class="item"><span class="name">Картофель фри<small>с кетчупом · 170 г</small></span><span class="price">340 ₽</span></div>
+        <div class="item"><span class="name">Картофель по-деревенски<small>с чесночным соусом · 170 г</small></span><span class="price">340 ₽</span></div>
+        <div class="item"><span class="name">Миндаль<small>солёный · 50 г</small></span><span class="price">330 ₽</span></div>
+        <div class="item"><span class="name">Гренки чесночные<small>чёрный хлеб с чесноком · 150 г</small></span><span class="price">330 ₽</span></div>
+        <div class="item"><span class="name">«Айриш Хот»<small>острая закуска с перцем, арахисом, кунжутом · 50 г</small></span><span class="price">310 ₽</span></div>
+        <div class="item"><span class="name">Арахис<small>обжаренный, солёный · 50 г</small></span><span class="price">310 ₽</span></div>
+      </div>
+    </section>
+
+    <section class="cat" id="myaso">
+      <h2>🔥 Мясо</h2><div class="line"></div>
+      <div class="items">
+        <div class="item"><span class="name">Ассорти рёбер<small>баранье, говяжьи, свиные · 1500 г</small></span><span class="price">2 590 ₽</span></div>
+        <div class="item"><span class="name">Стейк «Ирландский пастырь»<small>мраморная говядина с овощами · 430 г</small></span><span class="price">1 620 ₽</span></div>
+        <div class="item"><span class="name">Рулька свиная<small>с квашеной капустой и специями · 1160 г</small></span><span class="price">1 290 ₽</span></div>
+        <div class="item"><span class="name">Баранья голень<small>запечённая, картофель и сырный соус · 430 г</small></span><span class="price">1 240 ₽</span></div>
+        <div class="item"><span class="name">Утиная ножка «Конфи»<small>с гарниром на выбор · 750 г</small></span><span class="price">1 180 ₽</span></div>
+        <div class="item"><span class="name">Рёбра бараньи с бататом<small>су-вид, батат фри · 350 г</small></span><span class="price">1 090 ₽</span></div>
+        <div class="item"><span class="name">Говяжьи рёбра с картофелем<small>в перечном соусе · 530 г</small></span><span class="price">1 090 ₽</span></div>
+        <div class="item"><span class="name">Свиные рёбрышки<small>под соусом барбекю · 400 г</small></span><span class="price">1 020 ₽</span></div>
+        <div class="item"><span class="name">Свиные рёбра с картошечкой<small>полпорции, тайский соус · 330 г</small></span><span class="price">880 ₽</span></div>
+        <div class="item"><span class="name">Биф а-ля Паб<small>бифштекс с сыром, картофелем, салатом · 330 г</small></span><span class="price">850 ₽</span></div>
+        <div class="item"><span class="name">Стейк из свинины<small>корейка гриль с травами · 305 г</small></span><span class="price">790 ₽</span></div>
+        <div class="item"><span class="name">Беф по-пабски<small>говядина с грибами в томатно-сливочном соусе · 320 г</small></span><span class="price">760 ₽</span></div>
+        <div class="item"><span class="name">Куриное филе гриль<small>смесь перцев и салат · 280 г</small></span><span class="price">680 ₽</span></div>
+        <div class="item"><span class="name">Куриная ножка су-вид<small>с овощами или картофелем · 400 г</small></span><span class="price">660 ₽</span></div>
+        <div class="item"><span class="name">Печёный картофель по-ирландски<small>сыр, бекон, соус барбекю · 270 г</small></span><span class="price">580 ₽</span></div>
+        <div class="item"><span class="name">Колбаски фри<small>нюрнбергские с фри · 270 г</small></span><span class="price">570 ₽</span></div>
+        <div class="item"><span class="name">Наггетсы<small>куриные в хрустящей корочке · 8 шт.</small></span><span class="price">490 ₽</span></div>
+        <div class="item"><span class="name">Батат фри<small>сладкий картофель · 170 г</small></span><span class="price">410 ₽</span></div>
+      </div>
+    </section>
+
+    <section class="cat" id="ryba">
+      <h2>🐟 Рыба &amp; супы</h2><div class="line"></div>
+      <div class="items">
+        <div class="item"><span class="name">Стейк из лосося<small>с огуречным тартаром и йогуртом · 290 г</small></span><span class="price">1 370 ₽</span></div>
+        <div class="item"><span class="name">Мидии в томатном соусе<small>с чесноком, острота на выбор · 350 г</small></span><span class="price">710 ₽</span></div>
+        <div class="item"><span class="name">Сырный суп<small>три вида сыра с гренками · 320 г</small></span><span class="price">650 ₽</span></div>
+        <div class="item"><span class="name">Солянка<small>три вида колбасок, мясо, оливки · 450 г</small></span><span class="price">560 ₽</span></div>
+        <div class="item"><span class="name">Сезонный суп<small>от шефа · 250 г</small></span><span class="price">490 ₽</span></div>
+      </div>
+    </section>
+
+    <section class="cat" id="salaty">
+      <h2>🥗 Салаты</h2><div class="line"></div>
+      <div class="items">
+        <div class="item"><span class="name">Салат с креветками и черри<small>тигровые креветки, пармезан, ореховый соус · 250 г</small></span><span class="price">710 ₽</span></div>
+        <div class="item"><span class="name">Салат из «рваной» говядины<small>томлёная говядина, вяленые томаты, гранатовый соус · 250 г</small></span><span class="price">690 ₽</span></div>
+        <div class="item"><span class="name">Салат «Су-вид от шефа»<small>куриная грудка, микс листьев, пармезан · 250 г</small></span><span class="price">610 ₽</span></div>
+        <div class="item"><span class="name">Салат из свежих овощей<small>огурцы, помидоры, перец · 200 г</small></span><span class="price">520 ₽</span></div>
+      </div>
+    </section>
+
+    <section class="cat" id="pivo">
+      <h2>🍻 Пиво на кранах</h2><div class="line"></div>
+      <div class="items">
+        <div class="item"><span class="name">Boon Kriek<small>вишнёвое пиво · 500 мл</small></span><span class="price">690 ₽</span></div>
+        <div class="item"><span class="name">Jaws «Атомная Прачечная»<small>IPA, 7% · 500 мл</small></span><span class="price">560 ₽</span></div>
+        <div class="item"><span class="name">Black Sheep Irish Stout<small>мягкий горький стаут · 500 мл</small></span><span class="price">540 ₽</span></div>
+        <div class="item"><span class="name">Krušovice<small>чешский пилснер · 500 мл</small></span><span class="price">540 ₽</span></div>
+        <div class="item"><span class="name">Blue Monkey Wheat Ale<small>пшеничное, 5.4% · 500 мл</small></span><span class="price">540 ₽</span></div>
+        <div class="item"><span class="name">Affligem Blonde<small>светлый бельгийский эль · 500 мл</small></span><span class="price">530 ₽</span></div>
+        <div class="item"><span class="name">Underground Ale<small>английский эль, 4.7% · 500 мл</small></span><span class="price">530 ₽</span></div>
+        <div class="item"><span class="name">Milk of Amnesia<small>золотисто-апельсиновый, фруктовые оттенки · 500 мл</small></span><span class="price">510 ₽</span></div>
+        <div class="item"><span class="name">Old Irish<small>золотой лагер, 4.7% · 500 мл</small></span><span class="price">440 ₽</span></div>
+      </div>
+    </section>
+
+    <section class="cat" id="napitki">
+      <h2>🍏 Сидр &amp; безалкогольное</h2><div class="line"></div>
+      <div class="items">
+        <div class="item"><span class="name">Сидр Magners Original<small>ирландский, 4.5% · 500 мл</small></span><span class="price">630 ₽</span></div>
+        <div class="item"><span class="name">Пиво безалкогольное<small>бутилированное, ассортимент · 330 мл</small></span><span class="price">460 ₽</span></div>
+        <div class="item"><span class="name">Лимонад натуральный<small>био, ассортимент вкусов · 500 мл</small></span><span class="price">430 ₽</span></div>
+        <div class="item"><span class="name">Квас «Яхонт»<small>с хлебно-дрожжевыми оттенками · 500 мл</small></span><span class="price">350 ₽</span></div>
+        <div class="item"><span class="name">Морс<small>сезонный, собственного производства · 300 мл</small></span><span class="price">310 ₽</span></div>
+        <div class="item"><span class="name">Кока-кола<small>· 330 мл</small></span><span class="price">280 ₽</span></div>
+        <div class="item"><span class="name">Соки<small>в ассортименте · 200 мл</small></span><span class="price">260 ₽</span></div>
+        <div class="item"><span class="name">Вода минеральная<small>· 200 мл</small></span><span class="price">240 ₽</span></div>
+      </div>
+    </section>
+
+    <section class="cat" id="kofe">
+      <h2>☕ Чай &amp; кофе</h2><div class="line"></div>
+      <div class="items">
+        <div class="item"><span class="name">Чай Nordic Tea<small>норвежский с фруктами и ягодами · 500 мл</small></span><span class="price">530 ₽</span></div>
+        <div class="item"><span class="name">Латте<small>трёхслойная смесь молока и кофе · 200 мл</small></span><span class="price">350 ₽</span></div>
+        <div class="item"><span class="name">Чай<small>в ассортименте · 500 мл</small></span><span class="price">340 ₽</span></div>
+        <div class="item"><span class="name">Двойной эспрессо<small>· 120 мл</small></span><span class="price">290 ₽</span></div>
+        <div class="item"><span class="name">Капучино<small>эспрессо с вспененным молоком · 150 мл</small></span><span class="price">270 ₽</span></div>
+        <div class="item"><span class="name">Американо<small>· 150 мл</small></span><span class="price">270 ₽</span></div>
+        <div class="item"><span class="name">Эспрессо<small>· 60 мл</small></span><span class="price">220 ₽</span></div>
+      </div>
+    </section>
+
+    <section class="cat" id="deserty">
+      <h2>🍰 Десерты</h2><div class="line"></div>
+      <div class="items">
+        <div class="item"><span class="name">Шоколадный фондан<small>лава-кейк с жидкой сердцевиной · 200 г</small></span><span class="price">570 ₽</span></div>
+        <div class="item"><span class="name">«Птичка из погребка»<small>суфле «Птичье молоко» по домашнему рецепту · 200 г</small></span><span class="price">470 ₽</span></div>
+        <div class="item"><span class="name">Мороженое<small>идеально как десерт · 120 г</small></span><span class="price">330 ₽</span></div>
+        <div class="item"><span class="name">Пирожное «Макарун»<small>на миндальной муке с кремом · 1 шт.</small></span><span class="price">210 ₽</span></div>
+      </div>
+    </section>
+
+    <div class="cta">
+      <a href="tel:+79261318292" class="btn btn-gold">Забронировать стол</a>
+    </div>
+    <p class="note">Цены и состав блюд могут меняться. Уточняйте у официантов.</p>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="brand">☘ Старый Ирландский Паб</div>
+    <p style="color:#cdbf9f;font-style:italic">Павшинский бульвар, 20 · Красногорск · +7 926 131-82-92</p>
+    <small>© 2026 Старый Ирландский Паб. Sláinte! 🍀 · <a href="index.html" style="color:var(--gold)">На главную</a></small>
+  </div>
+</footer>
+
+</body>
+</html>

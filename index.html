@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Старый Ирландский Паб — Красногорск</title>
+<meta name="description" content="Старый Ирландский Паб на Павшинском бульваре, 20. Уютный паб с крафтовым пивом, мясной кухней, спортивными трансляциями и живой музыкой. Рейтинг 5,0." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --green:#0d3b2e;
+    --green-deep:#08291f;
+    --gold:#c9a24b;
+    --gold-bright:#e7c878;
+    --cream:#f3ead6;
+    --wood:#1c130c;
+    --ink:#0a0705;
+    --maxw:1100px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Spectral',Georgia,serif;
+    color:var(--cream);
+    background:var(--wood);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.brand{font-family:'Cinzel',serif;letter-spacing:.04em}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .gold{color:var(--gold-bright)}
+
+  /* NAV */
+  header.nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    background:rgba(8,41,31,.92);backdrop-filter:blur(8px);
+    border-bottom:1px solid rgba(201,162,75,.3);
+  }
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .nav .brand{font-size:20px;color:var(--gold-bright);font-weight:700}
+  .nav nav{display:flex;gap:28px;font-size:15px}
+  .nav nav a{transition:color .2s;text-transform:uppercase;letter-spacing:.08em;font-size:13px}
+  .nav nav a:hover{color:var(--gold-bright)}
+  .nav .call{
+    border:1px solid var(--gold);color:var(--gold-bright);
+    padding:8px 16px;border-radius:2px;font-size:13px;letter-spacing:.05em;
+    transition:all .25s;
+  }
+  .nav .call:hover{background:var(--gold);color:var(--green-deep)}
+  .burger{display:none;font-size:26px;color:var(--gold-bright);background:none;border:none;cursor:pointer}
+
+  /* HERO */
+  .hero{
+    min-height:100vh;display:flex;align-items:center;
+    position:relative;text-align:center;
+    background:
+      radial-gradient(120% 90% at 50% 0%,rgba(13,59,46,.25),transparent 60%),
+      linear-gradient(180deg,rgba(10,7,5,.72),rgba(10,7,5,.9)),
+      url('images/bar-foosball.jpeg') center/cover;
+  }
+  .hero .wrap{padding-top:90px;padding-bottom:60px}
+  .hero .crest{
+    display:inline-block;border:2px solid var(--gold);border-radius:50%;
+    width:78px;height:78px;line-height:74px;font-size:34px;margin-bottom:22px;
+    color:var(--gold-bright);
+  }
+  .hero h1{font-size:clamp(34px,7vw,72px);font-weight:900;line-height:1.05;color:var(--cream);text-shadow:0 4px 30px rgba(0,0,0,.6)}
+  .hero h1 span{color:var(--gold-bright);display:block}
+  .hero .tag{margin:22px auto 0;max-width:580px;font-size:clamp(16px,2.4vw,21px);font-style:italic;color:#e8dcc2}
+  .badges{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:30px;font-size:14px}
+  .badge{border:1px solid rgba(201,162,75,.5);border-radius:30px;padding:7px 16px;letter-spacing:.04em}
+  .cta-row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:38px}
+  .btn{
+    display:inline-block;padding:15px 34px;border-radius:2px;font-family:'Cinzel',serif;
+    font-size:14px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;
+    transition:transform .2s,box-shadow .25s;cursor:pointer;
+  }
+  .btn-gold{background:linear-gradient(180deg,var(--gold-bright),var(--gold));color:var(--green-deep);box-shadow:0 8px 24px rgba(201,162,75,.35)}
+  .btn-ghost{border:1px solid var(--gold);color:var(--gold-bright)}
+  .btn:hover{transform:translateY(-3px)}
+
+  /* SECTION FRAME */
+  section{padding:88px 0;position:relative}
+  .eyebrow{color:var(--gold);font-family:'Cinzel',serif;font-size:13px;letter-spacing:.25em;text-transform:uppercase;text-align:center}
+  .sec-title{font-size:clamp(28px,5vw,46px);text-align:center;margin:12px 0 8px;color:var(--cream)}
+  .rule{width:64px;height:2px;background:var(--gold);margin:18px auto 44px}
+
+  /* ABOUT */
+  .about{background:linear-gradient(180deg,var(--green-deep),var(--green))}
+  .about-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
+  .about-grid p{font-size:18px;margin-bottom:18px;color:#e8dcc2}
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .stat{border:1px solid rgba(201,162,75,.35);border-radius:4px;padding:24px;text-align:center;background:rgba(0,0,0,.2)}
+  .stat b{display:block;font-family:'Cinzel',serif;font-size:34px;color:var(--gold-bright);font-weight:900}
+  .stat span{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#cdbf9f}
+
+  /* MENU */
+  .menu{background:var(--wood)}
+  .menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:40px}
+  .menu-card{border:1px solid rgba(201,162,75,.3);border-radius:6px;padding:34px;background:linear-gradient(180deg,rgba(13,59,46,.4),rgba(8,41,31,.2))}
+  .menu-card h3{color:var(--gold-bright);font-size:22px;margin-bottom:22px;display:flex;align-items:center;gap:10px}
+  .item{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:11px 0;border-bottom:1px dotted rgba(201,162,75,.25)}
+  .item:last-child{border-bottom:none}
+  .item .name{color:var(--cream);font-size:17px}
+  .item .name small{display:block;color:#a89a78;font-size:13px;font-style:italic}
+  .item .price{color:var(--gold-bright);font-family:'Cinzel',serif;white-space:nowrap;font-weight:700}
+  .menu-note{text-align:center;margin-top:36px;font-style:italic;color:#a89a78}
+
+  /* FEATURES */
+  .feat{background:linear-gradient(180deg,var(--green),var(--green-deep))}
+  .feat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  .feat-card{text-align:center;padding:30px 18px;border:1px solid rgba(201,162,75,.25);border-radius:6px;background:rgba(0,0,0,.18);transition:transform .25s,border-color .25s}
+  .feat-card:hover{transform:translateY(-6px);border-color:var(--gold)}
+  .feat-card .ic{font-size:34px;margin-bottom:14px;display:block}
+  .feat-card h4{font-family:'Cinzel',serif;color:var(--gold-bright);font-size:16px;margin-bottom:8px}
+  .feat-card p{font-size:14px;color:#cdbf9f}
+
+  /* GALLERY */
+  .gallery{background:var(--wood)}
+  .gal-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;gap:14px}
+  .gal-grid figure{position:relative;overflow:hidden;border-radius:6px;border:1px solid rgba(201,162,75,.25)}
+  .gal-grid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+  .gal-grid figure:hover img{transform:scale(1.08)}
+  .gal-grid figcaption{position:absolute;left:0;right:0;bottom:0;padding:14px 16px 12px;font-family:'Cinzel',serif;font-size:14px;color:var(--cream);background:linear-gradient(180deg,transparent,rgba(8,41,31,.92));opacity:0;transform:translateY(8px);transition:.3s}
+  .gal-grid figure:hover figcaption{opacity:1;transform:translateY(0)}
+  .gal-grid .wide{grid-column:span 2}
+  .gal-grid .tall{grid-row:span 2}
+
+  /* PROMO */
+  .promo{background:linear-gradient(180deg,var(--green-deep),var(--green));padding:54px 0}
+  .promo-card{border:1px solid var(--gold);border-radius:8px;padding:34px 40px;text-align:center;background:rgba(0,0,0,.25);max-width:760px;margin:0 auto}
+  .promo-card .gift{font-size:38px;display:block;margin-bottom:12px}
+  .promo-card h3{font-size:clamp(22px,4vw,30px);color:var(--gold-bright);margin-bottom:12px}
+  .promo-card p{color:#e8dcc2;font-size:17px}
+  .promo-card .pct{color:var(--gold-bright);font-weight:600}
+
+  /* REVIEWS */
+  .reviews{background:var(--green)}
+  .rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .rev-card{border:1px solid rgba(201,162,75,.3);border-radius:6px;padding:26px;background:rgba(0,0,0,.18)}
+  .rev-card .stars{color:var(--gold-bright);letter-spacing:2px;margin-bottom:12px}
+  .rev-card p{color:#e8dcc2;font-size:15.5px;font-style:italic;margin-bottom:16px}
+  .rev-card .who{display:flex;justify-content:space-between;align-items:center;font-size:14px}
+  .rev-card .who b{font-family:'Cinzel',serif;color:var(--cream)}
+  .rev-card .who span{color:#a89a78}
+  .rev-rating{text-align:center;margin-bottom:38px}
+  .rev-rating .big{font-family:'Cinzel',serif;font-size:54px;color:var(--gold-bright);font-weight:900;line-height:1}
+  .rev-rating .sub{color:#cdbf9f;letter-spacing:.05em;margin-top:6px}
+
+  /* CONTACT */
+  .contact{background:var(--green-deep)}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:stretch}
+  .info-row{display:flex;gap:16px;margin-bottom:26px;align-items:flex-start}
+  .info-row .ic{font-size:24px;color:var(--gold-bright);width:34px;text-align:center;flex-shrink:0}
+  .info-row b{font-family:'Cinzel',serif;color:var(--cream);font-size:16px;display:block;margin-bottom:3px}
+  .info-row span{color:#cdbf9f}
+  .map-frame{border:1px solid rgba(201,162,75,.4);border-radius:6px;overflow:hidden;min-height:340px}
+  .map-frame iframe{width:100%;height:100%;min-height:340px;border:0;filter:grayscale(.3) sepia(.15)}
+  .hours{margin-top:8px}
+  .hours div{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dotted rgba(201,162,75,.2);font-size:15px}
+
+  /* FOOTER */
+  footer{background:var(--ink);padding:48px 0 30px;text-align:center;border-top:1px solid rgba(201,162,75,.3)}
+  footer .brand{font-size:24px;color:var(--gold-bright);margin-bottom:10px}
+  footer .soc{display:flex;gap:20px;justify-content:center;margin:20px 0;font-size:14px}
+  footer .soc a{color:var(--gold);letter-spacing:.05em}
+  footer .soc a:hover{color:var(--gold-bright)}
+  footer small{color:#8a7d5f;font-size:13px}
+
+  @media(max-width:820px){
+    .nav nav{display:none}
+    .burger{display:block}
+    .nav nav.open{display:flex;flex-direction:column;position:absolute;top:68px;left:0;right:0;background:var(--green-deep);padding:20px 24px;gap:16px;border-bottom:1px solid rgba(201,162,75,.3)}
+    .about-grid,.menu-grid,.contact-grid{grid-template-columns:1fr}
+    .feat-grid{grid-template-columns:repeat(2,1fr)}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .gal-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px}
+    .gal-grid .wide{grid-column:span 2}
+    .gal-grid .tall{grid-row:span 1}
+    .rev-grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="#top" class="brand">☘ Старый Ирландский Паб</a>
+    <nav id="menu">
+      <a href="#about">О пабе</a>
+      <a href="menu.html">Меню</a>
+      <a href="#feat">Атмосфера</a>
+      <a href="#gallery">Фото</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+    <a href="tel:+79261318292" class="call">+7 926 131-82-92</a>
+    <button class="burger" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <span class="crest">☘</span>
+    <h1>Старый Ирландский<span>Паб</span></h1>
+    <p class="tag">«Уютное место, где собираются друзья» — крафтовое пиво, мясо на углях и настоящая ирландская атмосфера в самом сердце Красногорска.</p>
+    <div class="badges">
+      <span class="badge">★ 5,0 — 735 оценок</span>
+      <span class="badge">🏆 «Хорошее место 2026»</span>
+      <span class="badge">📺 Спортивные трансляции</span>
+      <span class="badge">🎸 Живая музыка</span>
+    </div>
+    <div class="cta-row">
+      <a href="tel:+79261318292" class="btn btn-gold">Забронировать стол</a>
+      <a href="menu.html" class="btn btn-ghost">Смотреть меню</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="wrap">
+    <p class="eyebrow">Sláinte!</p>
+    <h2 class="sec-title">Тёплый дом за пинтой пива</h2>
+    <div class="rule"></div>
+    <div class="about-grid">
+      <div>
+        <p>Мы открыли паб, чтобы у жителей Павшинской поймы было своё место — где не важно, пришёл ты после работы один или большой компанией на матч любимой команды.</p>
+        <p>Тёмное дерево, приглушённый свет, десятки сортов пива на кранах и кухня, в которой каждое блюдо готовится с душой. Здесь рады и гостям с собаками, и тем, кто заглянул на чашку кофе.</p>
+        <p>Живая музыка по выходным, тематические вечера и трансляции главных спортивных событий — каждый вечер у нас особенный.</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>5,0</b><span>Рейтинг</span></div>
+        <div class="stat"><b>735+</b><span>Отзывов</span></div>
+        <div class="stat"><b>40+</b><span>Сортов пива</span></div>
+        <div class="stat"><b>до 01:00</b><span>Каждый день</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu" id="menu">
+  <div class="wrap">
+    <p class="eyebrow">Наша кухня</p>
+    <h2 class="sec-title">Меню</h2>
+    <div class="rule"></div>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <h3>🔥 Хиты кухни</h3>
+        <div class="item"><span class="name">Стейк «Ирландский пастырь»<small>мраморная говядина с овощами · 430 г</small></span><span class="price">1 620 ₽</span></div>
+        <div class="item"><span class="name">Ассорти рёбер<small>баранье, говяжьи, свиные · 1500 г</small></span><span class="price">2 590 ₽</span></div>
+        <div class="item"><span class="name">Баранья голень<small>с картофелем и сырным соусом · 430 г</small></span><span class="price">1 240 ₽</span></div>
+        <div class="item"><span class="name">Стейк из лосося<small>с огуречным тартаром · 290 г</small></span><span class="price">1 370 ₽</span></div>
+      </div>
+      <div class="menu-card">
+        <h3>🍺 К пиву &amp; крафт</h3>
+        <div class="item"><span class="name">Куриные крылышки<small>4 вкуса на выбор · 330 г</small></span><span class="price">580 ₽</span></div>
+        <div class="item"><span class="name">Fish &amp; Chips<small>филе хека в кляре, фри · 330 г</small></span><span class="price">710 ₽</span></div>
+        <div class="item"><span class="name">Boon Kriek<small>вишнёвое пиво · 500 мл</small></span><span class="price">690 ₽</span></div>
+        <div class="item"><span class="name">Сидр Magners Original<small>ирландский, 4.5% · 500 мл</small></span><span class="price">630 ₽</span></div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:38px">
+      <a href="menu.html" class="btn btn-gold">Смотреть всё меню →</a>
+      <p class="menu-note" style="margin-top:18px">Более 70 позиций: мясо, рыба, салаты, супы, пиво, сидр, кофе и десерты. Средний счёт 1000–1600 ₽.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="feat" id="feat">
+  <div class="wrap">
+    <p class="eyebrow">Почему у нас хорошо</p>
+    <h2 class="sec-title">Атмосфера паба</h2>
+    <div class="rule"></div>
+    <div class="feat-grid">
+      <div class="feat-card"><span class="ic">📺</span><h4>Спорт на экранах</h4><p>Все главные матчи в прямом эфире и громкая поддержка трибун.</p></div>
+      <div class="feat-card"><span class="ic">🎸</span><h4>Живая музыка</h4><p>Кавер-группы и акустика по выходным вечерам.</p></div>
+      <div class="feat-card"><span class="ic">🐾</span><h4>Можно с питомцем</h4><p>Мы рады гостям с собаками — найдётся миска и вода.</p></div>
+      <div class="feat-card"><span class="ic">📶</span><h4>Wi-Fi и зарядка</h4><p>Быстрый интернет и розетки, чтобы не остаться без связи.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="wrap">
+    <p class="eyebrow">Загляни внутрь</p>
+    <h2 class="sec-title">Атмосфера и кухня</h2>
+    <div class="rule"></div>
+    <div class="gal-grid">
+      <figure class="tall">
+        <img loading="lazy" src="images/fox.jpeg" alt="Лис и стена с фото — интерьер паба" />
+        <figcaption>Легендарный лис и карта Ирландии</figcaption>
+      </figure>
+      <figure class="wide">
+        <img loading="lazy" src="images/bar-foosball.jpeg" alt="Барная стойка и кикер" />
+        <figcaption>Барная стойка и кикер</figcaption>
+      </figure>
+      <figure>
+        <img loading="lazy" src="images/bar-counter.jpeg" alt="Стойка с краманами и купюрами со всего мира" />
+        <figcaption>Краны и купюры со всего мира</figcaption>
+      </figure>
+      <figure class="wide">
+        <img loading="lazy" src="images/wall-guitars.jpeg" alt="Зелёная стена с гитарами и сувенирами" />
+        <figcaption>Гитары, мечи и ирландские сувениры</figcaption>
+      </figure>
+      <figure>
+        <img loading="lazy" src="images/bar-above.jpeg" alt="Вид на бар, флаг Ирландии и Guinness" />
+        <figcaption>Флаг Ирландии и Guinness</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <p class="eyebrow">Что говорят гости</p>
+    <h2 class="sec-title">Отзывы</h2>
+    <div class="rule"></div>
+    <div class="rev-rating">
+      <div class="big">5,0 ★</div>
+      <div class="sub">на основе 348 отзывов на Яндекс Картах</div>
+    </div>
+    <div class="rev-grid">
+      <div class="rev-card">
+        <div class="stars">★★★★★</div>
+        <p>«Очень хорошее место для встречи с друзьями. Вкуснейшие блюда, профессиональный коллектив, ценники довольно демократичные для паба. Рулька с пивом идут на ура! Нереально красиво сделанный интерьер!»</p>
+        <div class="who"><b>Кирилл Захаров</b><span>6 июня</span></div>
+      </div>
+      <div class="rev-card">
+        <div class="stars">★★★★★</div>
+        <p>«Крутейшее атмосферное место!»</p>
+        <div class="who"><b>Дмитрий Снетков</b><span>2 июня</span></div>
+      </div>
+      <div class="rev-card">
+        <div class="stars">★★★★★</div>
+        <p>«Лучший хоумпаб!»</p>
+        <div class="who"><b>PaCiEnT</b><span>31 мая</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROMO -->
+<section class="promo" id="promo">
+  <div class="wrap">
+    <div class="promo-card">
+      <span class="gift">🎂</span>
+      <h3>Скидка в твой День Рождения!</h3>
+      <p>Празднуй в Старом Ирландском: <span class="pct">−15%</span> в день-в-день и <span class="pct">−10%</span> за 7 дней до и после. Проведи свой самый запоминающийся ДР с нами!</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <p class="eyebrow">Заходи в гости</p>
+    <h2 class="sec-title">Как нас найти</h2>
+    <div class="rule"></div>
+    <div class="contact-grid">
+      <div>
+        <div class="info-row"><span class="ic">📍</span><div><b>Адрес</b><span>Павшинский бульвар, 20, Красногорск</span></div></div>
+        <div class="info-row"><span class="ic">📞</span><div><b>Телефон</b><span><a href="tel:+79261318292">+7 926 131-82-92</a></span></div></div>
+        <div class="info-row"><span class="ic">🕑</span><div><b>Часы работы</b>
+          <div class="hours">
+            <div><span>Пн — Чт</span><span>12:00 — 01:00</span></div>
+            <div><span>Пт — Сб</span><span>12:00 — 03:00</span></div>
+            <div><span>Воскресенье</span><span>12:00 — 01:00</span></div>
+          </div>
+        </div></div>
+        <a href="tel:+79261318292" class="btn btn-gold" style="margin-top:14px">Забронировать стол</a>
+      </div>
+      <div class="map-frame">
+        <iframe loading="lazy" src="https://yandex.ru/map-widget/v1/?ll=37.368364%2C55.815962&z=17&pt=37.368364,55.815962,pm2gnm" title="Карта — Старый Ирландский Паб"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="brand">☘ Старый Ирландский Паб</div>
+    <p style="color:#cdbf9f;font-style:italic">Павшинский бульвар, 20 · Красногорск</p>
+    <div class="soc">
+      <a href="tel:+79261318292">Позвонить</a>
+      <a href="https://yandex.ru/maps/org/1020199002/" target="_blank" rel="noopener">Яндекс Карты</a>
+      <a href="#top">Наверх</a>
+    </div>
+    <small>© 2026 Старый Ирландский Паб. Sláinte! 🍀</small>
+  </div>
+</footer>
+
+</body>
+</html>
